@@ -1,0 +1,23 @@
+services:
+  minecraft:
+    image: itzg/minecraft-server
+    container_name: minecraft
+    environment:
+      #this is where any passed in server properties would go
+      EULA: "TRUE"
+      TYPE: VANILLA
+      MEMORY: "13G"
+    volumes:
+      - ./server-data:/data
+    mem_limit: 14g
+    restart: unless-stopped
+
+  playit:
+    image: ghcr.io/playit-cloud/playit-agent:latest
+    container_name: playit
+    environment:
+      SECRET_KEY: ${SERVER_SECRET_KEY}
+    depends_on:
+      - minecraft
+    restart: unless-stopped
+
