@@ -1,7 +1,0 @@
-
-#globally required packages for the project.
-#all should be installed before use.
-
-python-dotenv
-uvicorn
-fastapi
