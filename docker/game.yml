@@ -1,0 +1,30 @@
+
+services:
+
+
+  minecraft:
+    image: itzg/minecraft-server
+    container_name: minecraft
+    environment:
+      - EULA=TRUE
+    volumes:
+      - mc-data:/data
+    restart: unless-stopped
+    networks: [game]
+
+
+  playit:
+    image: ghcr.io/playit-cloud/playit-agent   
+    container_name: playit
+    environment:
+      - SECRET_KEY=${PLAYIT_SECRET_KEY}
+    restart: unless-stopped
+    networks: [game]
+
+
+volumes:
+  mc-data:
+  
+
+networks:
+  game:

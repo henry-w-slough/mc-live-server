@@ -1,0 +1,11 @@
+
+#globally required packages for the project api.
+#all should be installed before use.
+
+python-dotenv
+uvicorn
+fastapi
+pydantic
+docker
+
+

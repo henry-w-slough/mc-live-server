@@ -1,0 +1,34 @@
+
+services:
+
+  proxy:
+    image: tecnativa/docker-socket-proxy
+    container_name: proxy
+    environment:
+      #this is where the game network is connected to the server network
+      #it allows certain commands to be allowed or blocked into docker
+      - CONTAINERS=1
+      - POST=1
+      - IMAGES=0
+      - NETWORKS=0
+      - VOLUMES=0
+      - EXEC=0
+      - PING=1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [server]
+
+  api:
+    container_name: api
+    depends_on: [proxy]
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    environment:
+      - DOCKER_HOST=tcp://proxy:2375
+    networks: [server]
+
+
+networks:
+  server:
+    name: server
