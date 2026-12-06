@@ -1,7 +1,5 @@
 import docker
-
 from models.server_properties import ServerProperties
-
 
 
 class InfoRepository:
@@ -12,7 +10,7 @@ class InfoRepository:
         self._minecraft_container_name = minecraft_container_name
 
 
-    def get_server_properties(self) -> ServerProperties:
+    async def get_server_properties(self) -> ServerProperties:
 
         container = self._docker_client.containers.get(self._minecraft_container_name)
 
@@ -26,9 +24,8 @@ class InfoRepository:
         max_players = env.get("MAX_PLAYERS")
 
         return ServerProperties(
-            version = env.get("VERSION"),
-            motd = env.get("MOTD"),
-            max_players = int(max_players) if max_players else None,
             difficulty = env.get("DIFFICULTY"),
             mode = env.get("MODE"),
+            seed = env.get("SEED"),
+            max_players = int(max_players) if max_players else None,
         )

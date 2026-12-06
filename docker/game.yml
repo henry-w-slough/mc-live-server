@@ -7,6 +7,9 @@ services:
     container_name: minecraft
     environment:
       - EULA=TRUE
+      - DIFFICULTY=EASY
+      - MODE=SURVIVAL
+      - MAX_PLAYERS=20
     volumes:
       - mc-data:/data
     restart: unless-stopped
