@@ -1,5 +1,7 @@
 import docker
 from models.server_properties import ServerProperties
+import tarfile
+import io
 
 
 class InfoRepository:
@@ -14,18 +16,27 @@ class InfoRepository:
 
         container = self._docker_client.containers.get(self._minecraft_container_name)
 
-        #env is just the specified features of the server on definition of the container
-        env = dict(
-            item.split("=", 1)
-            for item in container.attrs["Config"]["Env"]
-            if "=" in item
-        )
+        #getting server.properties as a docker-returned tar file
+        bits, _ = container.get_archive("/data/server.properties")
 
-        max_players = env.get("MAX_PLAYERS")
+        with tarfile.open(fileobj=io.BytesIO(b"".join(bits))) as tar:
+            properties_file = tar.extractfile("server.properties")
 
+            if properties_file is None:
+                raise FileNotFoundError("The requested server did not contain a server.properties.")
+
+            #getting the properties separated by '=' indicator
+            properties_text = {}
+            for line in properties_file.read().decode().splitlines():
+                if "=" in line:
+                    key, value = line.split("=", 1)
+                    properties_text[key] = value
+
+        #if I ever need to reference properties through keys again,
+        #Ill just seperate it into a class-level dict so it doesn't get uncontrollable
         return ServerProperties(
-            difficulty = env.get("DIFFICULTY"),
-            mode = env.get("MODE"),
-            seed = env.get("SEED"),
-            max_players = int(max_players) if max_players else None,
+            level_seed = properties_text["level-seed"],
+            gamemode = properties_text["gamemode"],
+            motd = properties_text["motd"],
+            max_players = int(properties_text["max-players"])
         )

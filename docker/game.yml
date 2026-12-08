@@ -10,8 +10,8 @@ services:
       - DIFFICULTY=EASY
       - MODE=SURVIVAL
       - MAX_PLAYERS=20
-    volumes:
-      - mc-data:/data
+      #not recommended to change this. High security risk from anyone in control of the container
+      - ENABLE-RCON="FALSE"
     restart: unless-stopped
     networks: [game]
 
@@ -24,10 +24,6 @@ services:
     restart: unless-stopped
     networks: [game]
 
-
-volumes:
-  mc-data:
-  
 
 networks:
   game:
