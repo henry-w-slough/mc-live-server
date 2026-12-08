@@ -1,12 +1,38 @@
 
 services:
 
+  api:
+    container_name: api
+    #exposing local ports from container for testing
+    ports:
+        #where the api is running
+      - "127.0.0.1:8000:8000"
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    environment:
+        #specifying where the cli is for the docker SDK
+      - DOCKER_HOST=tcp://proxy:2375
+    depends_on: [proxy]
+    networks: [server]
+
+  tunnel:
+    image: cloudflare/cloudflared
+    container_name: tunnel
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}
+      - TUNNEL_TRANSPORT_PROTOCOL=http2
+    networks: [server]
+    depends_on: [api]
+    restart: unless-stopped
+    
+
   proxy:
     image: tecnativa/docker-socket-proxy
     container_name: proxy
     environment:
-      #this is where the game network is connected to the server network
-      #it allows certain commands to be allowed or blocked into docker
+      #this is where certain requests are allowed or blocked.
       - CONTAINERS=1
       - POST=1
       - IMAGES=0
@@ -16,19 +42,6 @@ services:
       - PING=1
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-    networks: [server]
-
-  api:
-    container_name: api
-    depends_on: [proxy]
-    #exposing local ports from container for testing
-    ports:
-      - "127.0.0.1:8000:8000"
-    build:
-      context: ..
-      dockerfile: docker/Dockerfile
-    environment:
-      - DOCKER_HOST=tcp://proxy:2375
     networks: [server]
 
 
