@@ -1,6 +1,7 @@
 import fastapi
 from services.info_service import InfoService
 from models.server_properties import ServerProperties
+from models.responses.server_properties_response import ServerPropertiesResponse
 
 
 class InfoController:
@@ -11,6 +12,13 @@ class InfoController:
         app.add_api_route("/properties", self.get_server_properties, methods=["GET"])
 
 
-    async def get_server_properties(self) -> ServerProperties:
+    async def get_server_properties(self) -> ServerPropertiesResponse:
 
-        return await self.service.get_server_properties()
+        properties = await self.service.get_server_properties()
+        
+        return ServerPropertiesResponse(
+            level_seed = properties.level_seed,
+            gamemode = properties.gamemode,
+            motd = properties.motd,
+            max_players = properties.max_players
+        )
