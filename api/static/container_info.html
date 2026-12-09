@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <title>SlankMC Container Properties</title>
+        <link rel="stylesheet" href="/server_info.css?v=6">
+        <script src="/properties.js?v=1" defer></script>
+    </head>
+
+    <body data-properties-endpoint="/container-properties">
+
+        <header id="welcomeLabel">
+            <h1 id="welcomeText">Slank Server</h1>
+        </header>
+
+        <main id="infoContainer">
+            <h2 id="infoTitle">Container Information</h2>
+            <!-- The navigator to the other page. -->
+            <nav class="page-navigation" aria-label="Information pages">
+                <a class="navigation-button" href="/server_info.html">Server Information</a>
+            </nav>
+            <!-- Temporary status indicator -->
+            <p id="propertiesStatus" role="status" aria-live="polite">Loading container properties...</p>
+            <div id="propertiesData" hidden></div>
+        </main>
+
+    </body>
+
+</html>

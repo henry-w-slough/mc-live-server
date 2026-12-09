@@ -7,6 +7,7 @@ COPY docker/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY api/ .
+COPY frontend/assets/ /frontend/assets/
 
 #this doesn't expose the port itself
 EXPOSE 8000

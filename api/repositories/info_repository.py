@@ -1,4 +1,5 @@
 import docker
+from models.container_properties import ContainerProperties
 from models.server_properties import ServerProperties
 import tarfile
 import io
@@ -10,6 +11,20 @@ class InfoRepository:
 
         self._docker_client = docker_client
         self._minecraft_container_name = minecraft_container_name
+
+
+    async def get_container_properties(self) -> ContainerProperties:
+
+        container = self._docker_client.containers.get(self._minecraft_container_name)
+        attributes = container.attrs
+
+        return ContainerProperties(
+            id=attributes["Id"],
+            name=attributes["Name"].lstrip("/"),
+            image=attributes["Config"]["Image"],
+            created=attributes["Created"],
+            status=attributes["State"]["Status"],
+        )
 
 
     async def get_server_properties(self) -> ServerProperties:

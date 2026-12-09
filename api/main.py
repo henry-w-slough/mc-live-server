@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import docker
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from controllers.info_controller import InfoController
 from services.info_service import InfoService
@@ -43,6 +44,20 @@ info_service = InfoService(info_repository)
 info_controller = InfoController(app, info_service)
 
 geh.register_exception_handlers(app)
+
+#attaching the info.html webpage to the endpoints needed
+app.mount(
+    "/assets",
+    StaticFiles(
+        directory=Path(__file__).resolve().parent.parent / "frontend" / "assets"
+    ),
+    name="assets",
+)
+app.mount(
+    "/",
+    StaticFiles(directory=Path(__file__).with_name("static"), html=True),
+    name="static",
+)
 
 if __name__ == "__main__":
     uvicorn.run(app, host=HOST, port=PORT)
