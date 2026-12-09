@@ -45,14 +45,6 @@ info_controller = InfoController(app, info_service)
 
 geh.register_exception_handlers(app)
 
-#attaching the info.html webpage to the endpoints needed
-app.mount(
-    "/assets",
-    StaticFiles(
-        directory=Path(__file__).resolve().parent.parent / "frontend" / "assets"
-    ),
-    name="assets",
-)
 app.mount(
     "/",
     StaticFiles(directory=Path(__file__).with_name("static"), html=True),
