@@ -1,17 +1,27 @@
 <!DOCTYPE html>
 <html>
-    <link rel="stylesheet" href="style.css">
     <head>
         <title>SlankMC</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js" defer></script>
     </head>
 
-    <div id="welcomeLabel">
-        <h1 id="welcomeText"">
-            Welcome to Slank Server
-        </h1>
-    </div>
+    <body>
 
-    <div id="loginContainer">
-        <input id="loginInput" placeholder="Enter Password"></input>
-    </div>
+        <div id="welcomeLabel">
+            <h1 id="welcomeText">Slank Server</h1>
+        </div>
+
+        <p id="authStatus" role="status" aria-live="polite" hidden></p>
+
+        <div id="loginContainer">
+            <h2 id="loginLabel">To continue, authenticate using Github.</h2>
+            <!-- Checks whether the browser is authenticated with Cloudflare Access. -->
+            <button id="authButton" type="button">
+                <img src="assets/github-logo.png">
+            </button>
+        </div>
+
+    </body>
+
 </html>
