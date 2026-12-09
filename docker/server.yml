@@ -4,9 +4,6 @@ services:
   api:
     container_name: api
     #exposing local ports from container for testing
-    ports:
-        #where the api is running
-      - "127.0.0.1:8000:8000"
     build:
       context: ..
       dockerfile: docker/Dockerfile

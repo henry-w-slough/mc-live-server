@@ -1,0 +1,50 @@
+
+
+html, body {
+    width: 100dvw;
+    height: 100dvh;
+
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: lightgray;
+}
+
+
+#welcomeLabel {
+    width: 100%;
+    display: inherit;
+
+    background-color: gray;
+
+    justify-content: center;
+}
+
+
+#welcomeText {
+    display: inherit;
+}
+
+
+#loginContainer {
+
+    width: 50%;
+    height: 50%;
+
+    display: inherit;
+    margin: auto;
+
+    background-color: gray;
+}
+
+
+#loginInput {
+
+    width: 50%;
+    height: 10%;
+
+    margin: auto;
+}
