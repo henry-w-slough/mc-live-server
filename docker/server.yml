@@ -10,8 +10,6 @@ services:
     environment:
         #specifying where the cli is for the docker SDK
       - DOCKER_HOST=tcp://proxy:2375
-      # Necessary for CORS middlware in thr api
-      - FRONTEND_ORIGINS=${FRONTEND_ORIGINS:-http://127.0.0.1:5500}
     depends_on: [proxy]
     networks: [server]
 

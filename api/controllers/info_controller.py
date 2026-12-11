@@ -12,12 +12,7 @@ class InfoController:
         self.service = service
         app.add_api_route("/container-properties", self.get_container_properties, methods=["GET"])
         app.add_api_route("/properties", self.get_server_properties, methods=["GET"])
-        app.add_api_route("/authentication", self.check_authentication, methods=["GET"])
-
-
-    async def check_authentication(self) -> fastapi.Response:
-        return fastapi.Response(status_code=204)
-
+        
 
     async def get_container_properties(self) -> ContainerProperties:
 
